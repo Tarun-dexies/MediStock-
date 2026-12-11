@@ -10,7 +10,7 @@ users = {}
 # Home Page
 @app.route("/")
 def home():
-    return "Welcome to MediStock"
+    return render_template("index.html")
 
 # User Registration
 @app.route("/register", methods=["GET", "POST"])
