@@ -1,28 +1,36 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MediStock - Login</title>
-<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
+
 <body>
 
-<h2>User Login</h2>
+<div class="container">
 
-<form action="/login" method="POST">
+    <h1>🏥 MediStock</h1>
+    <h2>Welcome Back</h2>
 
-    <label>Email:</label><br>
-    <input type="email" name="email" required><br><br>
+    <form action="/login" method="POST">
 
-    <label>Password:</label><br>
-    <input type="password" name="password" required><br><br>
+        <label>Email Address</label>
+        <input type="email" name="email" placeholder="Enter Email" required>
 
-    <button type="submit">Login</button>
+        <label>Password</label>
+        <input type="password" name="password" placeholder="Enter Password" required>
 
-</form>
+        <button type="submit">Login</button>
 
-<br>
+    </form>
 
-<a href="/register">Create New Account</a>
+    <p>Don't have an account?</p>
+
+    <a href="/register">Create an Account</a>
+
+</div>
 
 </body>
 </html>
