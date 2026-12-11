@@ -1,32 +1,46 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MediStock Dashboard</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
+
 <body>
 
 <div class="container">
 
-    <h1>MediStock Dashboard</h1>
+    <h1>🏥 MediStock</h1>
+    <h2>Dashboard</h2>
 
-    <h3>Welcome!</h3>
+    <div class="card">
+        <h3>Welcome</h3>
 
-    <p><strong>User:</strong> {{ session['user'] }}</p>
+        <p><strong>Email:</strong> {{ session['user'] }}</p>
 
-    <p><strong>Role:</strong> {{ session['role'] }}</p>
+        <p><strong>Role:</strong> {{ session['role'] }}</p>
+    </div>
 
-    <hr>
+    <br>
 
-    <h3>Menu</h3>
+    {% if session['role'] == 'Administrator' %}
+        <button onclick="window.location.href='/admin'">
+            Administrator Panel
+        </button>
+    {% endif %}
 
-    <button onclick="location.href='/admin'">Administrator</button>
+    {% if session['role'] == 'Pharmacy Staff' %}
+        <button onclick="window.location.href='/staff'">
+            Pharmacy Staff Panel
+        </button>
+    {% endif %}
+
     <br><br>
 
-    <button onclick="location.href='/staff'">Pharmacy Staff</button>
-    <br><br>
-
-    <button onclick="location.href='/logout'">Logout</button>
+    <button onclick="window.location.href='/logout'">
+        Logout
+    </button>
 
 </div>
 
