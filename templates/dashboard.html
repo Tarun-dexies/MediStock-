@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>MediStock Dashboard</title>
+</head>
+<body>
+
+    <h1>Welcome to MediStock Dashboard</h1>
+
+    <h3>User Details</h3>
+
+    <p><strong>Email:</strong> {{ session['user'] }}</p>
+    <p><strong>Role:</strong> {{ session['role'] }}</p>
+
+    <hr>
+
+    <h3>Navigation</h3>
+
+    <a href="/admin">Administrator Page</a><br><br>
+
+    <a href="/staff">Pharmacy Staff Page</a><br><br>
+
+    <a href="/logout">Logout</a>
+
+</body>
+</html>
