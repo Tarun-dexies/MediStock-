@@ -2,26 +2,33 @@
 <html>
 <head>
     <title>MediStock Dashboard</title>
-<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
 
-    <h1>Welcome to MediStock Dashboard</h1>
+<div class="container">
 
-    <h3>User Details</h3>
+    <h1>MediStock Dashboard</h1>
 
-    <p><strong>Email:</strong> {{ session['user'] }}</p>
+    <h3>Welcome!</h3>
+
+    <p><strong>User:</strong> {{ session['user'] }}</p>
+
     <p><strong>Role:</strong> {{ session['role'] }}</p>
 
     <hr>
 
-    <h3>Navigation</h3>
+    <h3>Menu</h3>
 
-    <a href="/admin">Administrator Page</a><br><br>
+    <button onclick="location.href='/admin'">Administrator</button>
+    <br><br>
 
-    <a href="/staff">Pharmacy Staff Page</a><br><br>
+    <button onclick="location.href='/staff'">Pharmacy Staff</button>
+    <br><br>
 
-    <a href="/logout">Logout</a>
+    <button onclick="location.href='/logout'">Logout</button>
+
+</div>
 
 </body>
 </html>
