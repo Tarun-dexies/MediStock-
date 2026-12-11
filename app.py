@@ -56,14 +56,7 @@ def dashboard():
     if "user" not in session:
         return redirect(url_for("login"))
 
-    return f"""
-    Welcome {session['user']}<br>
-    Role: {session['role']}<br><br>
-
-    <a href='/admin'>Admin Page</a><br>
-    <a href='/staff'>Staff Page</a><br>
-    <a href='/logout'>Logout</a>
-    """
+    return render_template("dashboard.html")
 
 # Admin Access
 @app.route("/admin")
