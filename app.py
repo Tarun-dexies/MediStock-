@@ -76,7 +76,7 @@ def staff():
         return redirect(url_for("login"))
 
     if session["role"] != "Pharmacy Staff":
-        return "Access Denied"
+        return render_template("403.html")
 
     return "Welcome Pharmacy Staff"
 
