@@ -29,10 +29,9 @@ def register():
             "role": role
         }
 
-        return "Registration Successful!"
+        return render_template("success.html")
 
     return render_template("register.html")
-
 # User Login
 @app.route("/login", methods=["GET", "POST"])
 def login():
@@ -57,7 +56,6 @@ def dashboard():
         return redirect(url_for("login"))
 
     return render_template("dashboard.html")
-
 # Admin Access
 @app.route("/admin")
 def admin():
@@ -65,10 +63,9 @@ def admin():
         return redirect(url_for("login"))
 
     if session["role"] != "Administrator":
-        return "Access Denied"
+        return render_template("403.html")
 
-    return "Welcome Administrator"
-
+    return "<h2>Welcome Administrator</h2>"
 # Pharmacy Staff Access
 @app.route("/staff")
 def staff():
@@ -78,8 +75,7 @@ def staff():
     if session["role"] != "Pharmacy Staff":
         return render_template("403.html")
 
-    return "Welcome Pharmacy Staff"
-
+    return "<h2>Welcome Pharmacy Staff</h2>"
 # Logout
 @app.route("/logout")
 def logout():
