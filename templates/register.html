@@ -1,37 +1,46 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MediStock - Register</title>
-<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
+
 <body>
 
-<h2>User Registration</h2>
+<div class="container">
 
-<form action="/register" method="POST">
+    <h1>🏥 MediStock</h1>
+    <h2>Create Account</h2>
 
-    <label>Username:</label><br>
-    <input type="text" name="username" required><br><br>
+    <form action="/register" method="POST">
 
-    <label>Email:</label><br>
-    <input type="email" name="email" required><br><br>
+        <label>Username</label>
+        <input type="text" name="username" placeholder="Enter Username" required>
 
-    <label>Password:</label><br>
-    <input type="password" name="password" required><br><br>
+        <label>Email Address</label>
+        <input type="email" name="email" placeholder="Enter Email" required>
 
-    <label>Role:</label><br>
-    <select name="role" required>
-        <option value="Administrator">Administrator</option>
-        <option value="Pharmacy Staff">Pharmacy Staff</option>
-    </select><br><br>
+        <label>Password</label>
+        <input type="password" name="password" placeholder="Enter Password" required>
 
-    <button type="submit">Register</button>
+        <label>Select Role</label>
+        <select name="role" required>
+            <option value="">-- Select Role --</option>
+            <option value="Administrator">Administrator</option>
+            <option value="Pharmacy Staff">Pharmacy Staff</option>
+        </select>
 
-</form>
+        <button type="submit">Register</button>
 
-<br>
+    </form>
 
-<a href="/login">Already have an account? Login</a>
+    <p>Already have an account?</p>
+
+    <a href="/login">Login Here</a>
+
+</div>
 
 </body>
 </html>
