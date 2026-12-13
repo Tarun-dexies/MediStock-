@@ -10,11 +10,13 @@ body {
 }
 
 .container {
-    width: 380px;
+    width: 350px;
+    max-width: 95%;
     background: #ffffff;
     padding: 30px;
     border-radius: 15px;
     box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    margin: 30px auto;
 }
 
 h1, h2 {
@@ -96,4 +98,32 @@ a:hover {
     border-radius: 10px;
     background: #f8f9fa;
     text-align: center;
+}
+
+.table-container {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 12px;
+    text-align: center;
+    border: 1px solid #ddd;
+}
+
+th {
+    background-color: #2e7d32;
+    color: white;
+}
+
+tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+.table-page {
+    width: 900px;
+    max-width: 95%;
 }
