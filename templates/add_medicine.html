@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Medicine - MediStock</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>🏥 MediStock</h1>
+    <h2>Add Medicine</h2>
+
+    <form action="/add_medicine" method="POST">
+
+        <label>Medicine ID</label>
+        <input type="text" name="medicine_id" placeholder="MED001" required>
+
+        <label>Medicine Name</label>
+        <input type="text" name="medicine_name" placeholder="Paracetamol" required>
+
+        <label>Category</label>
+        <input type="text" name="category" placeholder="Tablet" required>
+
+        <label>Quantity</label>
+        <input type="number" name="quantity" min="0" required>
+
+        <label>Price (₹)</label>
+        <input type="number" step="0.01" name="price" required>
+
+        <label>Expiry Date</label>
+        <input type="date" name="expiry_date" required>
+
+        <button type="submit">Add Medicine</button>
+
+    </form>
+
+    <br>
+
+    <a href="/dashboard">⬅ Back to Dashboard</a>
+
+</div>
+
+</body>
+</html>
