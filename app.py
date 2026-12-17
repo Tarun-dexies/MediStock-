@@ -14,6 +14,22 @@ app = Flask(__name__)
 app.secret_key = "medistock_secret_key"
 
 
+#SNS
+@app.route("/test_sns")
+def test_sns():
+
+    sns.publish(
+        TopicArn=TOPIC_ARN,
+        Subject="MediStock Test",
+        Message="This is a test notification from MediStock."
+    )
+
+    return "Test notification sent successfully!"
+
+sns = boto3.client("sns", region_name = "ap-southeast-2")
+TOPIC_ARN = "arn:aws:sns:ap-southeast-2:175312556770:MediStockAlerts"
+
+
 # Home Page
 @app.route("/")
 def home():
@@ -142,6 +158,14 @@ def reduce_stock(medicine_id):
                     ":q": new_quantity
                 }
             )
+            if new_quantity <= 10:sns.publish(
+        TopicArn=TOPIC_ARN,
+        Subject="MediStock Low Stock Alert",
+        Message=f"""Low Stock Alert!
+        Medicine: {medicine['medicine_name']}
+        Current Quantity: {new_quantity}
+        Please restock this medicine as soon as possible."""
+    )
 
         return redirect(url_for("view_medicines"))
 
@@ -164,6 +188,41 @@ def delete_medicine(medicine_id):
     )
 
     return redirect(url_for("view_medicines"))
+
+#Update Medicine
+
+@app.route("/update_medicine/<medicine_id>", methods=["GET", "POST"])
+def update_medicine(medicine_id):
+
+    if "user" not in session:
+        return redirect(url_for("login"))
+
+    if request.method == "POST":
+
+        inventory_table.update_item(
+            Key={"medicine_id": medicine_id},
+            UpdateExpression="SET medicine_name=:n, category=:c, quantity=:q, price=:p, expiry_date=:e",
+            ExpressionAttributeValues={
+                ":n": request.form["medicine_name"],
+                ":c": request.form["category"],
+                ":q": int(request.form["quantity"]),
+                ":p": Decimal(request.form["price"]),
+                ":e": request.form["expiry_date"]
+            }
+        )
+
+        return redirect(url_for("view_medicines"))
+
+    response = inventory_table.get_item(
+        Key={"medicine_id": medicine_id}
+    )
+
+    medicine = response.get("Item")
+
+    return render_template(
+        "update_medicine.html",
+        medicine=medicine
+    )
 
 # Admin Access
 @app.route("/admin")
