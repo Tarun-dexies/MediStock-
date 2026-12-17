@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>View Medicines</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container table-page">
+
+<h2>Medicine Inventory</h2>
+
+<table border="1" cellpadding="10">
+
+<tr>
+    
+    <th>Update</th>
+    <th>ID</th>
+    <th>Name</th>
+    <th>Category</th>
+    <th>Quantity</th>
+    <th>Price</th>
+    <th>Expiry Date</th>
+    <th>Reduce Stock</th>
+    <th>Delete</th>
+</tr>
+
+{% for medicine in medicines %}
+
+<tr>
+
+<td>
+    <a href="{{ url_for('update_medicine', medicine_id=medicine.medicine_id) }}">
+        <button>Update</button>
+    </a>
+</td>
+<td>{{ medicine.medicine_id }}</td>
+
+<td>{{ medicine.medicine_name }}</td>
+
+<td>{{ medicine.category }}</td>
+
+<td>
+    {% if medicine.quantity|int <= 10 %}
+    <span style = "color:red;font-weight:bold;">
+                     {{medicine.quantity}}(Low Stock)
+</span>
+{% else %}
+    {{medicine.quantity}}
+{% endif %}
+
+</td>
+
+<td>{{ medicine.price }}</td>
+
+<td>{{ medicine.expiry_date }}</td>
+
+<td>
+    <a href="{{ url_for('reduce_stock', medicine_id=medicine.medicine_id) }}">
+        <button>Reduce</button>
+    </a>
+</td>
+
+<td>
+    <a href="{{ url_for('delete_medicine', medicine_id=medicine.medicine_id) }}"
+       onclick="return confirm('Are you sure you want to delete this medicine?');">
+        <button style="background:red;color:white;">Delete</button>
+    </a>
+</td>
+
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+<br>
+
+<button onclick="window.location.href='/dashboard'">
+Back to Dashboard
+</button>
+
+
+
+</div>
+
+</body>
+</html>

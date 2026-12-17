@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Update Medicine</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <h2>Update Medicine</h2>
+
+    <form method="POST">
+
+        <label>Medicine ID</label>
+        <input type="text" value="{{ medicine.medicine_id }}" readonly>
+
+        <label>Medicine Name</label>
+        <input type="text" name="medicine_name" value="{{ medicine.medicine_name }}" required>
+
+        <label>Category</label>
+        <input type="text" name="category" value="{{ medicine.category }}" required>
+
+        <label>Quantity</label>
+        <input type="number" name="quantity" value="{{ medicine.quantity }}" required>
+
+        <label>Price</label>
+        <input type="number" step="0.01" name="price" value="{{ medicine.price }}" required>
+
+        <label>Expiry Date</label>
+        <input type="date" name="expiry_date" value="{{ medicine.expiry_date }}" required>
+
+        <button type="submit">Update Medicine</button>
+
+    </form>
+
+    <br>
+
+    <button onclick="window.location.href='/view_medicines'">
+        Back
+    </button>
+
+</div>
+
+</body>
+</html>
